@@ -13,7 +13,9 @@
 <link rel="icon" href="assets/flower.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
+<!-- fonts load without blocking first paint; the scene re-measures once they arrive -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400..700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400..700&display=swap"></noscript>
 <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -67,7 +69,7 @@
 
     <div class="dialogue dialogue--hero">
       <p class="dialogue__text" id="heroText"
-         data-text="Welcome, traveller! I build fast, friendly things for the web — games, tools and interfaces with a little bit of magic in them. Have a look around my quest log?"></p>
+         data-text="Welcome, traveller! I build fast and friendly things such as games, tools and interfaces with a little bit of magic in them. Have a look around my quest log!"></p>
       <span class="dialogue__next" aria-hidden="true">▼</span>
     </div>
 
@@ -92,8 +94,8 @@
     <div class="sheet">
       <figure class="portrait px-box px-box--flower">
         <div class="portrait__frame">
-          <canvas id="avatar" class="portrait__sprite" width="16" height="16"
-                  role="img" aria-label="Pixel art portrait of Arpan"></canvas>
+          <canvas id="avatar" class="portrait__sprite" width="22" height="29"
+                  role="img" aria-label="Pixel art portrait of Arpan as a mage with a crystal staff"></canvas>
         </div>
         <figcaption>
           <span class="portrait__name">ARPAN BAJPAI</span>
@@ -107,7 +109,7 @@
 
       <div class="sheet__body">
         <div class="dialogue dialogue--static">
-          <p class="dialogue__label">— ARPN says:</p>
+          <p class="dialogue__label">— ARPAN says:</p>
           <p class="dialogue__text">I'm a developer who likes building things that feel
             <em>alive</em>: interfaces with personality, tools that save people time, and the
             occasional side-quest into games and graphics. I care about the small details — the
@@ -183,7 +185,7 @@
     </header>
 
     <div class="save px-box px-box--flower">
-      <canvas id="crystal" class="save__sprite" width="16" height="16" aria-hidden="true"></canvas>
+      <div class="save__sprite" aria-hidden="true"><canvas id="crystal" width="16" height="16"></canvas></div>
       <div class="save__body">
         <div class="dialogue dialogue--static">
           <p class="dialogue__text">Your progress will be saved. Would you like to leave a
@@ -206,7 +208,7 @@
 
 <noscript>
   <div class="noscript">This portfolio's quest log needs JavaScript to render. Everything else is just text —
-    reach me at <a href="mailto:hello@example.com">hello@example.com</a>.</div>
+    reach me at <a href="mailto:arpanbajpai8@gmail.com">arpanbajpai8@gmail.com</a>.</div>
 </noscript>
 
 <script src="js/pixelart.js"></script>

@@ -140,7 +140,10 @@
   function blips() {
     var sel = '.px-btn, .nav__link, .bag__tab, .inv__item, .quest, .cutscene, .tv__screen';
     document.addEventListener('mouseover', function (e) {
-      if (e.target.closest && e.target.closest(sel)) { SFX.hover(); }
+      if (!SFX.isOn() || !e.target.closest) { return; }
+      var hit = e.target.closest(sel);
+      /* only blip when entering the element, not when moving between its children */
+      if (hit && !(e.relatedTarget && hit.contains(e.relatedTarget))) { SFX.hover(); }
     });
     document.addEventListener('pointerdown', function () { SFX.click(); });
   }
@@ -148,22 +151,31 @@
   /* =======================================================
      5. typewriter
      ======================================================= */
+  /* The full text is laid out from the start (the untyped part is invisible),
+     so the box never grows and nothing below it shifts while typing. */
   function typewriter(el) {
     if (!el) { return; }
     var full = el.getAttribute('data-text') || '';
     if (reduced) { el.textContent = full; return; }
     var i = 0;
-    el.textContent = '';
+    var typed = document.createTextNode('');
     var caret = document.createElement('span');
+    var rest = document.createElement('span');
     caret.className = 'caret';
+    rest.className = 'typewriter__rest';
+    rest.textContent = full;
+    el.textContent = '';
+    el.appendChild(typed);
     el.appendChild(caret);
+    el.appendChild(rest);
     function step() {
       if (i >= full.length) {
-        setTimeout(function () { if (caret.parentNode) { caret.parentNode.removeChild(caret); } }, 900);
+        setTimeout(function () { el.textContent = full; }, 900);
         return;
       }
       var ch = full.charAt(i++);
-      caret.insertAdjacentText('beforebegin', ch);
+      typed.data = full.slice(0, i);
+      rest.textContent = full.slice(i);
       var wait = 16 + Math.random() * 22;
       if (ch === ',' || ch === '.') { wait += 150; }
       if (ch === '?' || ch === '!') { wait += 220; }
@@ -391,25 +403,32 @@
   function petals() {
     var cv = $('#petals');
     if (!cv || reduced) { return; }
+    /* Petals are pixel shapes, so the canvas runs at CSS resolution and is
+       upscaled with image-rendering:pixelated — 4x fewer pixels to
+       composite every frame on high-DPI screens. */
     var ctx = cv.getContext('2d');
-    var W = 0, H = 0, dpr = Math.min(2, window.devicePixelRatio || 1);
+    var W = 0, H = 0;
     var parts = [], sparks = [];
     var colors = ['#ff8fc8', '#ffd0e6', '#ff5f9e', '#ffb9dc', '#c9a7ff'];
 
     function resize() {
-      W = cv.clientWidth; H = cv.clientHeight;
-      cv.width = Math.floor(W * dpr); cv.height = Math.floor(H * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var w = cv.clientWidth, h = cv.clientHeight;
+      if (w === W && h === H) { return false; }
+      W = w; H = h;
+      cv.width = W; cv.height = H;
       ctx.imageSmoothingEnabled = false;
+      return true;
     }
     function seed() {
-      parts = [];
       var n = Math.max(14, Math.round(W / 60));
-      for (var i = 0; i < n; i++) {
+      /* keep existing petals so mobile toolbar resizes don't make them jump */
+      parts.length = Math.min(parts.length, n);
+      parts.forEach(function (p) { p.x = Math.min(p.x, W); p.y = Math.min(p.y, H); });
+      for (var i = parts.length; i < n; i++) {
         parts.push({
           x: Math.random() * W,
           y: Math.random() * H,
-          s: 0.3 + Math.random() * 0.7,          /* speed */
+          s: 0.3 + Math.random() * 0.7,          /* speed, px per 60th of a second */
           drift: Math.random() * 6.28,
           size: Math.random() < 0.35 ? 3 : 2,
           color: colors[i % colors.length],
@@ -417,6 +436,10 @@
         });
       }
     }
+    /* Dirty rectangles: only erase where something was drawn last frame,
+       instead of wiping the whole screen-sized canvas 60 times a second. */
+    var dirty = [];
+    function mark(x, y, w, h) { dirty.push(x, y, w, h); }
     function drawPetal(p) {
       ctx.globalAlpha = p.alpha;
       ctx.fillStyle = p.color;
@@ -425,20 +448,31 @@
         ctx.fillRect(x, y, 3, 2);
         ctx.fillRect(x + 1, y - 1, 1, 1);
         ctx.fillRect(x + 1, y + 2, 1, 1);
+        mark(x, y - 1, 3, 4);
       } else {
         ctx.fillRect(x, y, 2, 1);
         ctx.fillRect(x + 1, y + 1, 1, 1);
+        mark(x, y, 2, 2);
       }
       ctx.globalAlpha = 1;
     }
-    function tick() {
+    var last = 0;
+    function tick(now) {
       requestAnimationFrame(tick);
-      ctx.clearRect(0, 0, W, H);
-      var t = performance.now() / 1000;
+      /* 30fps is plenty for pixel petals and halves the canvas uploads */
+      if (last && now - last < 1000 / 30 - 2) { return; }
+      /* time-based steps: same speed on 60Hz, 120Hz and throttled screens */
+      var k = last ? Math.min(3, (now - last) / (1000 / 60)) : 1;
+      last = now;
+      for (var d = 0; d < dirty.length; d += 4) {
+        ctx.clearRect(dirty[d], dirty[d + 1], dirty[d + 2], dirty[d + 3]);
+      }
+      dirty.length = 0;
+      var t = now / 1000;
       for (var i = 0; i < parts.length; i++) {
         var p = parts[i];
-        p.y += p.s;
-        p.x += Math.sin(t * 0.8 + p.drift) * 0.55;
+        p.y += p.s * k;
+        p.x += Math.sin(t * 0.8 + p.drift) * 0.55 * k;
         if (p.y > H + 8) { p.y = -8; p.x = Math.random() * W; }
         if (p.x > W + 8) { p.x = -8; }
         if (p.x < -8) { p.x = W + 8; }
@@ -447,17 +481,22 @@
       /* click sparkles */
       for (i = sparks.length - 1; i >= 0; i--) {
         var sp = sparks[i];
-        sp.life -= 1;
-        sp.x += sp.vx; sp.y += sp.vy; sp.vy += 0.18;
+        sp.life -= k;
+        sp.x += sp.vx * k; sp.y += sp.vy * k; sp.vy += 0.18 * k;
         if (sp.life <= 0) { sparks.splice(i, 1); continue; }
         ctx.globalAlpha = Math.max(0, sp.life / sp.max);
         ctx.fillStyle = sp.color;
         ctx.fillRect(Math.round(sp.x), Math.round(sp.y), 2, 2);
+        mark(Math.round(sp.x), Math.round(sp.y), 2, 2);
         ctx.globalAlpha = 1;
       }
     }
     resize(); seed();
-    window.addEventListener('resize', function () { resize(); seed(); });
+    var rt = 0;
+    window.addEventListener('resize', function () {
+      clearTimeout(rt);
+      rt = setTimeout(function () { if (resize()) { seed(); } }, 120);
+    });
     document.addEventListener('pointerdown', function (e) {
       if (e.target.closest && e.target.closest('a,button,input,textarea')) { return; }
       for (var i = 0; i < 8; i++) {
@@ -475,14 +514,39 @@
   }
 
   /* =======================================================
-     9. boot it all up
+     9. character-sheet portrait: the hero breathes and blinks
+        (only redraws when the frame changes, only while visible)
+     ======================================================= */
+  function portrait(cv) {
+    if (!cv) { return; }
+    PX.mount(cv, 'hero');
+    if (reduced) { return; }
+    var shown = 'hero', timer = 0, t0 = performance.now();
+    function tick() {
+      var f = PX.heroFrame((performance.now() - t0) / 1000);
+      if (f !== shown) { shown = f; PX.mount(cv, f); }
+      timer = setTimeout(tick, 80);
+    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        var on = entries[entries.length - 1].isIntersecting;
+        clearTimeout(timer); timer = 0;
+        if (on) { tick(); }
+      }).observe(cv);
+    } else {
+      tick();
+    }
+  }
+
+  /* =======================================================
+     10. boot it all up
      ======================================================= */
   function init() {
     var year = $('#year');
     if (year) { year.textContent = String(new Date().getFullYear()); }
 
     if (window.PX) {
-      PX.mount($('#avatar'), 'avatar');
+      portrait($('#avatar'));
       PX.mount($('#crystal'), 'crystal');
     }
 

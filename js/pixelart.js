@@ -25,33 +25,52 @@
     'e': '#ff6b6b', // red
     'f': '#eaffff', // sparkle / ice white
     'h': '#7c4a6e', // hair (plum)
+    'H': '#55304f', // hair shadow
+    'k': '#a8739a', // hair highlight
     'p': '#ff7fb6', // cloak pink
     'P': '#d94f8a', // cloak shade
+    'q': '#a3386d', // cloak deep fold
     's': '#ffd9b8', // skin
+    'S': '#eaa98c', // skin shade
     'm': '#c0455f', // mouth
     'x': '#3a2b1a'  // dirt
   };
 
   var SPRITES = {
-    /* ---------------- 16 x 16 ---------------- */
-    avatar: [
-      '................',
-      '................',
-      '....00000000....',
-      '...0hhhhhhhh0...',
-      '...0h656656h0...',
-      '...0hssssssh0...',
-      '...0ss1ss1ss0...',
-      '...07ssmmss70...',
-      '...0hssssssh0...',
-      '....00000000....',
-      '..0pppppppppp0..',
-      '..0pppp88pppp0..',
-      '..0pppp55pppp0..',
-      '..0PppppppppP0..',
-      '..0PppppppppP0..',
-      '...0000000000...'
+    /* ---------------- 22 x 29 : the hero ---------------- */
+    hero: [
+      '.......000000......0..',
+      '.....00hhhhhh00...0f0.',
+      '....0hhkkhhhhhh0.0afa0',
+      '...0hkkhhhhhhh6h00bab0',
+      '...0hkhhhhhhh6560.0b0.',
+      '..0hhhhhhhhhhh6hH0050.',
+      '..0hhsshhhhhhsshH00c0.',
+      '..0hhs0fssss0fshH00c0.',
+      '..0hhs00ssss00shH00c0.',
+      '..0hhs6ssmmss6shH00c0.',
+      '..0hhSssssssssShH00c0.',
+      '...0hh00000000hH0.0c0.',
+      '....0pppppppppP0..0c0.',
+      '...0ppP225522Ppp0.0c0.',
+      '..0pppP322221Pppp00c0.',
+      '..0ppPP322221PPpp00c00',
+      '.0pPPP03222210Pppsscs0',
+      '.0pPPP03222210PP0SScS0',
+      '.0pPPP0dd55dd0PPp00c00',
+      '.0pPPP02222110PPp00c0.',
+      '0pPPPq02222110qPPp0c0.',
+      '0pPPqq01111110qqP00c0.',
+      '.000000111111000000c0.',
+      '......02112110....0c0.',
+      '......02100210....0c0.',
+      '.....0ccd00ccd0...0c0.',
+      '.....0cdd00cdd0...0d0.',
+      '....0cddd00cddd0..0d0.',
+      '....000000000000...0..'
     ],
+
+    /* ---------------- 16 x 16 ---------------- */
     crystal: [
       '................',
       '................',
@@ -214,6 +233,18 @@
     ]
   };
 
+  /* ---------- derived hero animation frames ----------
+     breathe: everything above the hips sinks one pixel (drops cloak row 21)
+     blink:   the eyes on row 7 close                                       */
+  (function () {
+    var h = SPRITES.hero;
+    var blank = new Array(h[0].length + 1).join('.');
+    SPRITES.hero_breathe = [blank].concat(h.slice(0, 21), h.slice(22));
+    SPRITES.hero_blink = h.map(function (row, i) {
+      return i === 7 ? row.replace(/0f/g, 'ss') : row;
+    });
+  })();
+
   /* ---------- validation: every row must be the same width ---------- */
   Object.keys(SPRITES).forEach(function (name) {
     var rows = SPRITES[name];
@@ -263,11 +294,27 @@
     return mount(document.createElement('canvas'), name);
   }
 
+  /** A shared, pre-rendered canvas per sprite — cheap to drawImage every frame. */
+  var cache = {};
+  function canvas(name) {
+    return cache[name] || (cache[name] = create(name));
+  }
+
+  /** Which hero frame to show at time t (seconds): breathe every 0.6s, blink now and then. */
+  function heroFrame(t) {
+    var beat = Math.floor(t / 0.6);
+    if (beat % 2) { return 'hero_breathe'; }
+    if (beat % 12 === 0 && t - beat * 0.6 < 0.16) { return 'hero_blink'; }
+    return 'hero';
+  }
+
   global.PX = {
     PAL: PAL,
     SPRITES: SPRITES,
     draw: draw,
     mount: mount,
-    create: create
+    create: create,
+    canvas: canvas,
+    heroFrame: heroFrame
   };
 })(window);

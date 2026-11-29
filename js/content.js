@@ -31,6 +31,17 @@ window.SITE = {
      --------------------------------------------------------- */
   projects: [
     {
+      title: 'Salespush',
+      status: 'wip',
+      icon: 'film',
+      writeup:
+        'A rust based sales force clone to see how much we can push Performance',
+      tags: ['Axum', 'Experiment'],
+      links: [
+        //{ label: '◈ Code', url: 'https://github.com/pingpong74/sgpu' }
+      ]
+    },
+    {
       title: 'sgpu — Vulkan Task Graph',
       status: 'cleared',
       icon: 'potion',
@@ -47,9 +58,9 @@ window.SITE = {
       icon: 'gem',
       writeup:
         'A GPU-accelerated N-body physics simulation built with Rust, Vulkan and Slang, simulating over a million particles at approximately 30 FPS. Implements GPU-side LBVH construction using Karras\' algorithm, radix sorting and stackless BVH traversal for force calculations.',
-      tags: ['Rust', 'Vulkan', 'Slang', 'Physics Simulation'],
+      tags: ['Rust', 'Vulkan', 'Physics Simulation'],
       links: [
-        { label: '◈ Code', url: '#' }
+        { label: '◈ Code', url: 'https://github.com/pingpong74/N-body' }
       ]
     },
     {
@@ -107,8 +118,8 @@ window.SITE = {
      cat: "code" | "craft" | "gear"
      --------------------------------------------------------- */
   skills: [
-    { name: 'Rust', icon: 'book', cat: 'code', note: 'Daily driver since forever. ES modules, async, the works.' },
-    { name: 'C++', icon: 'book', cat: 'code', note: 'The language I started with' },
+    { name: 'Rust', icon: 'book', cat: 'code', note: 'Daily driver since forever.' },
+    { name: 'C++', icon: 'book', cat: 'code', note: 'The starter class I chose' },
     { name: 'Python',   icon: 'potion', cat: 'code', note: 'Scripts, data wrangling and automation potions.' },
     { name: 'Performance', icon: 'sword', cat: 'craft', note: 'Trimming bundle size like it owes me money.' },
     { name: 'Git',      icon: 'scroll', cat: 'gear', note: 'Small commits, tidy history, no force-push panic.' },

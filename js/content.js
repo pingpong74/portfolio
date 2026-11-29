@@ -96,20 +96,20 @@ window.SITE = {
      --------------------------------------------------------- */
   videos: [
     {
-      title: 'Demo Reel',
-      desc: 'A 60 second walkthrough of the project in motion.',
+      title: 'Minceraft',
+      desc: 'Minceraft demo',
       kind: 'file',
-      src: null,          /* e.g. 'assets/demo.mp4' */
+      src: 'assets/minceraft.mp4',          /* e.g. 'assets/demo.mp4' */
       poster: null,       /* e.g. 'assets/demo-poster.png' */
-      duration: '0:60'
+      duration: '0:23'
     },
     {
-      title: 'Boss Fight — Live Coding',
-      desc: 'Building a feature from empty folder to deployed.',
-      kind: 'youtube',
-      src: null,          /* e.g. 'https://www.youtube.com/watch?v=XXXXXXXXXXX' */
+      title: 'N-body',
+      desc: 'N-body demo',
+      kind: 'file',
+      src: 'assets/n-body.mp4',          /* e.g. 'https://www.youtube.com/watch?v=XXXXXXXXXXX' */
       poster: null,
-      duration: '12:04'
+      duration: '0:23'
     }
   ],
 
@@ -123,7 +123,7 @@ window.SITE = {
     { name: 'Python',   icon: 'potion', cat: 'code', note: 'Scripts, data wrangling and automation potions.' },
     { name: 'Performance', icon: 'sword', cat: 'craft', note: 'Trimming bundle size like it owes me money.' },
     { name: 'Git',      icon: 'scroll', cat: 'gear', note: 'Small commits, tidy history, no force-push panic.' },
-    { name: 'Docker',   icon: 'chest', cat: 'gear', note: 'Ships the same on my laptop and in the cloud.' },
+    { name: 'Docker',   icon: 'chest', cat: 'gear', note: 'Ships the same everywhere' },
     { name: 'Linux',    icon: 'controller', cat: 'gear', note: 'Terminal home turf.' }
   ],
 

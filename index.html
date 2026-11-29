@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arpan Bajpai — Pixel Developer Portfolio</title>
+<meta name="description" content="Arpan Bajpai — Developer / Engineer. A pixel art portfolio of quests completed, tools collected and cutscenes recorded.">
+<meta name="theme-color" content="#150f2e">
+<meta property="og:title" content="Arpan Bajpai — Pixel Developer Portfolio">
+<meta property="og:description" content="A pixel art portfolio of quests completed, tools collected and cutscenes recorded.">
+<meta property="og:type" content="website">
+
+<link rel="icon" href="assets/flower.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<!-- ============ decorative overlays ============ -->
+<canvas id="petals" class="petals" aria-hidden="true"></canvas>
+<div class="scanlines" aria-hidden="true"></div>
+
+<!-- ============ title screen (auto-dismisses) ============ -->
+<div class="boot" id="boot" hidden>
+  <div class="boot__inner">
+    <img class="boot__logo" src="assets/flower.svg" alt="">
+    <p class="boot__studio">ARPAN BAJPAI PRESENTS</p>
+    <p class="boot__title">PIXEL<br>PORTFOLIO</p>
+    <p class="boot__press">PRESS ANY KEY</p>
+  </div>
+</div>
+
+<!-- ============ nav ============ -->
+<header class="nav" id="nav">
+  <a class="brand" href="#home">
+    <img class="brand__icon" src="assets/flower.svg" alt="" width="24" height="24">
+    <span class="brand__name">ARPAN<em>BAJPAI</em></span>
+  </a>
+
+  <button class="px-btn px-btn--icon nav__burger" id="menuToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">MENU</button>
+
+  <nav class="nav__links" id="navLinks" aria-label="Main">
+    <a class="nav__link is-active" href="#home">Home</a>
+    <a class="nav__link" href="#about">Hero</a>
+    <a class="nav__link" href="#quests">Quests</a>
+    <a class="nav__link" href="#cutscenes">Cutscenes</a>
+    <a class="nav__link" href="#inventory">Inventory</a>
+    <a class="nav__link" href="#contact">Save Point</a>
+  </nav>
+
+  <button class="px-btn px-btn--icon nav__sound" id="soundToggle" aria-pressed="false" title="Toggle sound effects">♪ SFX</button>
+</header>
+
+<main>
+
+<!-- ============ hero ============ -->
+<section class="hero" id="home">
+  <canvas class="hero__scene" id="scene" aria-hidden="true"></canvas>
+
+  <div class="hero__inner">
+    <p class="hero__eyebrow"><span>◈</span> A NEW ADVENTURE <span>◈</span></p>
+    <h1 class="hero__name">ARPAN BAJPAI</h1>
+    <p class="hero__class">CLASS — DEVELOPER / ENGINEER</p>
+
+    <div class="dialogue dialogue--hero">
+      <p class="dialogue__text" id="heroText"
+         data-text="Welcome, traveller! I build fast, friendly things for the web — games, tools and interfaces with a little bit of magic in them. Have a look around my quest log?"></p>
+      <span class="dialogue__next" aria-hidden="true">▼</span>
+    </div>
+
+    <div class="hero__cta">
+      <a class="px-btn px-btn--primary" href="#quests">▶ View Quest Log</a>
+      <a class="px-btn" href="#contact">◈ Save Point</a>
+    </div>
+  </div>
+
+  <a class="hero__scroll" href="#about">▼ SCROLL TO EXPLORE</a>
+</section>
+
+<!-- ============ character sheet ============ -->
+<section class="section section--sheet" id="about">
+  <div class="wrap">
+    <header class="section__head">
+      <p class="section__kicker">◈ STATUS ◈</p>
+      <h2 class="section__title">Character Sheet</h2>
+      <span class="rule" aria-hidden="true"></span>
+    </header>
+
+    <div class="sheet">
+      <figure class="portrait px-box px-box--flower">
+        <div class="portrait__frame">
+          <canvas id="avatar" class="portrait__sprite" width="16" height="16"
+                  role="img" aria-label="Pixel art portrait of Arpan"></canvas>
+        </div>
+        <figcaption>
+          <span class="portrait__name">ARPAN BAJPAI</span>
+          <span class="portrait__cls">Developer / Engineer</span>
+        </figcaption>
+        <ul class="portrait__tags">
+          <li>HP ▮▮▮▮▮▮▮▮▮▮</li>
+          <li>MP ▮▮▮▮▮▮▯▯▯▯</li>
+        </ul>
+      </figure>
+
+      <div class="sheet__body">
+        <div class="dialogue dialogue--static">
+          <p class="dialogue__label">— ARPN says:</p>
+          <p class="dialogue__text">I'm a developer who likes building things that feel
+            <em>alive</em>: interfaces with personality, tools that save people time, and the
+            occasional side-quest into games and graphics. I care about the small details — the
+            hover states, the empty screens, the loading spinners — because that's where the
+            craft shows. When I'm not shipping, I'm probably collecting houseplants or
+            replaying an RPG for the twelfth time.</p>
+        </div>
+
+        <h3 class="sub__head">◈ Attributes</h3>
+        <ul class="stats" id="stats"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ quest log ============ -->
+<section class="section section--quests" id="quests">
+  <div class="wrap">
+    <header class="section__head">
+      <p class="section__kicker">◈ MAIN STORY ◈</p>
+      <h2 class="section__title">Quest Log</h2>
+      <p class="section__sub">Projects I've taken on — cleared, in progress, and a few side-quests.</p>
+      <span class="rule" aria-hidden="true"></span>
+    </header>
+
+    <div class="quests" id="questsGrid"></div>
+  </div>
+</section>
+
+<!-- ============ cutscenes ============ -->
+<section class="section section--cutscenes" id="cutscenes">
+  <div class="wrap">
+    <header class="section__head">
+      <p class="section__kicker">◈ REPLAY ROOM ◈</p>
+      <h2 class="section__title">Cutscenes</h2>
+      <p class="section__sub">Demos, walkthroughs and screen recordings.</p>
+      <span class="rule" aria-hidden="true"></span>
+    </header>
+
+    <div class="cutscenes" id="cutscenesGrid"></div>
+  </div>
+</section>
+
+<!-- ============ inventory / skills ============ -->
+<section class="section section--inventory" id="inventory">
+  <div class="wrap">
+    <header class="section__head">
+      <p class="section__kicker">◈ BAG ◈</p>
+      <h2 class="section__title">Inventory</h2>
+      <p class="section__sub">Tools, languages and skills I carry into every dungeon.</p>
+      <span class="rule" aria-hidden="true"></span>
+    </header>
+
+    <div class="bag">
+      <div class="bag__tabs" role="tablist" aria-label="Inventory categories">
+        <button class="bag__tab is-active" role="tab" aria-selected="true" data-cat="all">All</button>
+        <button class="bag__tab" role="tab" aria-selected="false" data-cat="code">Code</button>
+        <button class="bag__tab" role="tab" aria-selected="false" data-cat="craft">Craft</button>
+        <button class="bag__tab" role="tab" aria-selected="false" data-cat="gear">Gear</button>
+      </div>
+      <ul class="inv" id="invGrid"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ save point / contact ============ -->
+<section class="section section--save" id="contact">
+  <div class="wrap wrap--narrow">
+    <header class="section__head">
+      <p class="section__kicker">◈ INN ◈</p>
+      <h2 class="section__title">Save Point</h2>
+      <span class="rule" aria-hidden="true"></span>
+    </header>
+
+    <div class="save px-box px-box--flower">
+      <canvas id="crystal" class="save__sprite" width="16" height="16" aria-hidden="true"></canvas>
+      <div class="save__body">
+        <div class="dialogue dialogue--static">
+          <p class="dialogue__text">Your progress will be saved. Would you like to leave a
+            message? Pick a channel and the carrier pigeon will find me.</p>
+        </div>
+        <ul class="links" id="linkList"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <p class="footer__made">© <span id="year">2026</span> Arpan Bajpai · made with ♥ and zero anti-aliasing</p>
+    <a class="footer__hint" href="#home">▲ PRESS START to return to title</a>
+  </div>
+</footer>
+
+<noscript>
+  <div class="noscript">This portfolio's quest log needs JavaScript to render. Everything else is just text —
+    reach me at <a href="mailto:hello@example.com">hello@example.com</a>.</div>
+</noscript>
+
+<script src="js/pixelart.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/content.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

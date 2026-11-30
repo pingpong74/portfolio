@@ -37,37 +37,44 @@
   };
 
   var SPRITES = {
-    /* ---------------- 22 x 29 : the hero ---------------- */
+    /* ---------------- 24 x 34 : the hero ----------------
+       a mage: pointed hat with a flower, pink robe with gold
+       trim, crystal staff held in the right hand            */
     hero: [
-      '.......000000......0..',
-      '.....00hhhhhh00...0f0.',
-      '....0hhkkhhhhhh0.0afa0',
-      '...0hkkhhhhhhh6h00bab0',
-      '...0hkhhhhhhh6560.0b0.',
-      '..0hhhhhhhhhhh6hH0050.',
-      '..0hhsshhhhhhsshH00c0.',
-      '..0hhs0fssss0fshH00c0.',
-      '..0hhs00ssss00shH00c0.',
-      '..0hhs6ssmmss6shH00c0.',
-      '..0hhSssssssssShH00c0.',
-      '...0hh00000000hH0.0c0.',
-      '....0pppppppppP0..0c0.',
-      '...0ppP225522Ppp0.0c0.',
-      '..0pppP322221Pppp00c0.',
-      '..0ppPP322221PPpp00c00',
-      '.0pPPP03222210Pppsscs0',
-      '.0pPPP03222210PP0SScS0',
-      '.0pPPP0dd55dd0PPp00c00',
-      '.0pPPP02222110PPp00c0.',
-      '0pPPPq02222110qPPp0c0.',
-      '0pPPqq01111110qqP00c0.',
-      '.000000111111000000c0.',
-      '......02112110....0c0.',
-      '......02100210....0c0.',
-      '.....0ccd00ccd0...0c0.',
-      '.....0cdd00cdd0...0d0.',
-      '....0cddd00cddd0..0d0.',
-      '....000000000000...0..'
+      '.....00.................',
+      '....0320................',
+      '.....0320...............',
+      '......03220.............',
+      '......032220.........0..',
+      '......0322210.......0f0.',
+      '.....033222610.....0afa0',
+      '....05555567650....0bab0',
+      '.003322222262222100.0b0.',
+      '03332222222222211110050.',
+      '.000HHHHHHHHHHHH000.0c0.',
+      '...0hhkhhhhhhkhh0...0c0.',
+      '...0hhshhsshhshh0...0c0.',
+      '...0hss0ssss0ssh0...0c0.',
+      '...0hss0ssss0ssh0...0c0.',
+      '...0hs6ssmmss6sh0...0c0.',
+      '....0SssssssssS0....0c0.',
+      '.....0000000000.....0c0.',
+      '.....0pp5225PP0.....0c0.',
+      '...0pppp5225PPPP0...0c0.',
+      '..0pp0pp5215PP0PP0..0c0.',
+      '..0pp0pp5215PP0PPP0.0c0.',
+      '..0pp0pp5215PP0PP44sscs0',
+      '..0pp0ddd55ddd0PP44SScS0',
+      '..0440pp5215PP0000000c00',
+      '..0ss0pp5215PP0.....0c0.',
+      '...00ppp5215PPq0....0c0.',
+      '....0pqp5215PqP0....0c0.',
+      '....000000000000....0c0.',
+      '......02100210......0d0.',
+      '.....0ccd00ccd0.....0d0.',
+      '....0cccd00cccd0....0d0.',
+      '....0dddd00dddd0....0d0.',
+      '....000000000000.....0..'
     ],
 
     /* ---------------- 16 x 16 ---------------- */
@@ -234,14 +241,18 @@
   };
 
   /* ---------- derived hero animation frames ----------
-     breathe: everything above the hips sinks one pixel (drops cloak row 21)
-     blink:   the eyes on row 7 close                                       */
+     breathe: everything above the belt sinks one pixel (drops torso row 21)
+     blink:   the eyes (row 13, columns 7 and 12) close to a single line   */
+  var HERO = { gem: { x: 21, y: 6 }, eyeRow: 13, eyes: [7, 12], breatheRow: 21 };
   (function () {
     var h = SPRITES.hero;
     var blank = new Array(h[0].length + 1).join('.');
-    SPRITES.hero_breathe = [blank].concat(h.slice(0, 21), h.slice(22));
+    SPRITES.hero_breathe = [blank].concat(h.slice(0, HERO.breatheRow), h.slice(HERO.breatheRow + 1));
     SPRITES.hero_blink = h.map(function (row, i) {
-      return i === 7 ? row.replace(/0f/g, 'ss') : row;
+      if (i !== HERO.eyeRow) { return row; }
+      var r = row.split('');
+      HERO.eyes.forEach(function (x) { r[x] = 's'; });
+      return r.join('');
     });
   })();
 
@@ -315,6 +326,7 @@
     mount: mount,
     create: create,
     canvas: canvas,
-    heroFrame: heroFrame
+    heroFrame: heroFrame,
+    HERO: HERO
   };
 })(window);

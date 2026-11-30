@@ -659,7 +659,8 @@
       ctx.fillRect(hero.x + 3, hero.feet, hero.w - 6, 1);
       ctx.fillRect(hero.x + 5, hero.feet + 1, hero.w - 10, 1);
       /* gem glow — two soft dithered rings that pulse */
-      var gx = hero.x + 19, gy = top + 3 + (frame === 'hero_breathe' ? 1 : 0);
+      var gem = global.PX.HERO.gem;
+      var gx = hero.x + gem.x, gy = top + gem.y + (frame === 'hero_breathe' ? 1 : 0);
       var pulse = reduced ? 0.5 : 0.5 + 0.5 * Math.sin(t * 2.4);
       ctx.fillStyle = 'rgba(127,212,255,' + (0.10 + pulse * 0.08).toFixed(3) + ')';
       ctx.fillRect(gx - 4, gy - 2, 9, 5); ctx.fillRect(gx - 2, gy - 4, 5, 9);

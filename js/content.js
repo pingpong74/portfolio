@@ -53,7 +53,7 @@ window.SITE = {
       ]
     },
     {
-      title: 'sgpu — Vulkan Task Graph',
+      title: 'sgpu',
       status: 'cleared',
       icon: 'potion',
       writeup:
@@ -68,7 +68,7 @@ window.SITE = {
       status: 'cleared',
       icon: 'gem',
       writeup:
-        'A GPU-accelerated N-body physics simulation built with Rust, Vulkan and Slang, simulating over a million particles at approximately 30 FPS. Implements GPU-side LBVH construction using Karras\' algorithm, radix sorting and stackless BVH traversal for force calculations.',
+        'A GPU-accelerated N-body physics simulation built with Rust, Vulkan and rust-gpu, simulating over a million particles at approximately 30 FPS. Implements GPU-side LBVH construction using Karras\' algorithm, radix sorting and stackless BVH traversal for force calculations.',
       tags: ['Rust', 'Vulkan', 'Physics Simulation'],
       links: [
         { label: '◈ Code', url: 'https://github.com/pingpong74/N-body' }
@@ -90,8 +90,8 @@ window.SITE = {
       status: 'side',
       icon: 'controller',
       writeup:
-        'A Minecraft-inspired voxel game implemented in Rust using Vulkano. An exploration of voxel rendering, procedural worlds and the graphics and data structures needed to render block-based environments.',
-      tags: ['Rust', 'Vulkano', 'Voxel Rendering', 'Game Development'],
+        'A Minecraft-inspired voxel game implemented in Rust using Vulkan. An exploration of voxel rendering, procedural worlds and the graphics and data structures needed to render block-based environments.',
+      tags: ['Rust', 'Vulkan', 'Voxel Rendering', 'Game Development'],
       links: [
         { label: '◈ Code', url: 'https://github.com/pingpong74/minceraft' }
       ]

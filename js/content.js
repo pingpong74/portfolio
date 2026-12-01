@@ -31,6 +31,17 @@ window.SITE = {
      --------------------------------------------------------- */
   projects: [
     {
+      title: 'Server monitor',
+      status: 'wip',
+      icon: 'scroll',
+      writeup:
+        'A server monitor which can gather logs and usage statistics and send them over to you',
+      tags: ['Experiment'],
+      links: [
+        { label: '◈ Code', url: 'https://github.com/pingpong74/server_monitor' }
+      ]
+    },
+    {
       title: 'Salespush',
       status: 'wip',
       icon: 'film',

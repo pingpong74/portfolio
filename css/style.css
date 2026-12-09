@@ -389,6 +389,11 @@ button{ font:inherit; }
   border-left:4px solid var(--edge); padding-left:14px;
 }
 .quest__summary li{ position:relative; padding-left:16px; color:#cbbcee; font-size:.93rem; line-height:1.5; }
+/* hardware/spec runs: the body font draws 5 like S, the pixel font does not */
+.spec{
+  font-family:var(--font-pixel); font-size:.66em; letter-spacing:.5px;
+  color:var(--gold); white-space:nowrap;
+}
 .quest__summary li::before{ content:"▸"; position:absolute; left:0; color:var(--leaf); }
 .quest__tags{ display:flex; flex-wrap:wrap; gap:8px; }
 .quest__tags li{

@@ -60,22 +60,28 @@ def main() -> int:
         len(cards) == len(projects),
         f"expected {len(projects)} quest cards in index.html, found {len(cards)}",
     )
-    cards_text = text_of(" ".join(cards))
+    cards_text = re.sub(r"\s+", " ", text_of(" ".join(cards)))
     for p in projects:
         check(p["title"] in cards_text, f"project title missing from HTML: {p['title']}")
 
     # ---- 2. summaries are bullet lists, not JS-only data -------------------
     for p in projects:
         for bullet in p.get("summary", []):
+            # {braced} runs become .spec spans; compare the visible text
+            plain = bullet.replace("{", "").replace("}", "")
             check(
-                bullet in cards_text,
-                f"summary bullet missing from HTML ({p['title']}): {bullet[:60]}",
+                plain in cards_text,
+                f"summary bullet missing from HTML ({p['title']}): {plain[:60]}",
             )
     check(
         page.count('class="quest__summary"') == sum(
             1 for p in projects if p.get("summary")
         ),
         "quest summaries do not match data/site.json",
+    )
+    check(
+        "{" not in cards_text and "}" not in cards_text,
+        "a summary bullet contains an unmatched brace, which would show as literal text",
     )
 
     # ---- 3. repository links are anchors with readable text ----------------

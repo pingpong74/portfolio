@@ -38,6 +38,21 @@ def esc(value: object) -> str:
     return html.escape(str(value), quote=True)
 
 
+SPEC_RE = re.compile(r"\{([^{}]+)\}")
+
+
+def inline(value: object) -> str:
+    """Escape text, then render {braced} runs as a pixel-font spec tag.
+
+    The body font draws 5 almost identically to S, so figures such as a GPU
+    model read badly in prose. ``{RTX 4050}`` becomes a ``.spec`` span.
+    """
+    return SPEC_RE.sub(
+        lambda m: f'<span class="spec">{m.group(1)}</span>',
+        esc(value),
+    )
+
+
 def human_size(path: Path) -> str:
     try:
         n = path.stat().st_size
@@ -84,7 +99,7 @@ def render_projects(site: dict) -> str:
         if summary:
             bullets = (
                 '\n        <ul class="quest__summary">\n'
-                + "".join(f"          <li>{esc(item)}</li>\n" for item in summary)
+                + "".join(f"          <li>{inline(item)}</li>\n" for item in summary)
                 + "        </ul>"
             )
         tags = p.get("tags") or []

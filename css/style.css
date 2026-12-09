@@ -345,12 +345,10 @@ button{ font:inherit; }
   box-shadow:inset 0 0 0 2px #3b2b86; overflow:hidden;
 }
 .stat__bar i{
-  display:block; height:100%; width:0;
+  display:block; height:100%; width:var(--v,0%);
   background:repeating-linear-gradient(90deg,
     var(--gold) 0 10px, var(--gold-d) 10px 14px);
-  transition:width .9s steps(18);
 }
-.stat.is-in .stat__bar i{ width:var(--v); }
 .stat__val{ font-family:var(--font-pixel); font-size:9px; color:var(--gold); text-align:right; }
 
 /* ---------- 12. quest log ---------- */
@@ -385,6 +383,13 @@ button{ font:inherit; }
 .quest__status--side{ background:var(--sky); color:#06212e; }
 .quest__status--epic{ background:var(--rose); color:#33061d; }
 .quest__text{ margin:0; color:#d9cdf7; font-size:.98rem; }
+.quest__summary{
+  list-style:none; margin:0; padding:0;
+  display:grid; gap:8px;
+  border-left:4px solid var(--edge); padding-left:14px;
+}
+.quest__summary li{ position:relative; padding-left:16px; color:#cbbcee; font-size:.93rem; line-height:1.5; }
+.quest__summary li::before{ content:"▸"; position:absolute; left:0; color:var(--leaf); }
 .quest__tags{ display:flex; flex-wrap:wrap; gap:8px; }
 .quest__tags li{
   font-family:var(--font-pixel); font-size:7px; line-height:1; padding:7px 8px;
@@ -413,6 +418,19 @@ button{ font:inherit; }
   aspect-ratio:16/9; overflow:hidden;
 }
 .tv__media,.tv__media iframe,.tv__media video{ width:100%; height:100%; border:0; object-fit:cover; }
+.tv__poster{
+  position:absolute; inset:0; z-index:0;
+  width:100%; height:100%; object-fit:cover;
+  image-rendering:auto; opacity:.9;
+}
+.tv--poster .tv__screen{
+  background:
+    repeating-linear-gradient(180deg, rgba(255,255,255,.04) 0 2px, transparent 2px 6px),
+    linear-gradient(180deg, rgba(13,10,31,.25), rgba(13,10,31,.7));
+}
+.tv--poster .tv__hint{
+  background:rgba(13,10,31,.85); padding:6px 8px; border:2px solid var(--ink);
+}
 .tv__screen{
   position:absolute; inset:0; display:grid; place-items:center; gap:12px;
   width:100%; height:100%; border:0; font:inherit;
@@ -445,6 +463,12 @@ button{ font:inherit; }
 .cutscene__meta{ padding-top:16px; display:grid; gap:8px; }
 .cutscene__title{ font-size:12px; color:var(--petal); line-height:1.6; text-shadow:2px 2px 0 var(--ink); }
 .cutscene__desc{ margin:0; color:var(--muted); font-size:.95rem; }
+.cutscene__file{ margin:0; }
+.cutscene__file a{
+  font-family:var(--font-pixel); font-size:7px; letter-spacing:1px;
+  color:var(--muted); text-decoration:none; word-break:break-all;
+}
+.cutscene__file a:hover{ color:var(--gold); }
 
 /* ---------- 14. inventory ---------- */
 .bag{
@@ -523,6 +547,11 @@ button{ font:inherit; }
 }
 .footer__inner{ display:flex; flex-wrap:wrap; gap:16px; justify-content:space-between; align-items:center; }
 .footer__made{ margin:0; color:var(--muted); font-size:.94rem; }
+.footer__link{
+  font-family:var(--font-pixel); font-size:7px; letter-spacing:1px;
+  color:var(--muted); text-decoration:none;
+}
+.footer__link:hover{ color:var(--gold); }
 .footer__hint{ margin:0; font-family:var(--font-pixel); font-size:7px; color:var(--muted); letter-spacing:1px; text-decoration:none; }
 .footer__hint:hover{ color:var(--gold); }
 
@@ -531,12 +560,10 @@ button{ font:inherit; }
   background:var(--panel); border:4px solid var(--rose); color:var(--text);
 }
 
-/* ---------- 17. scroll reveal ---------- */
-.reveal{ opacity:0; transform:translateY(20px); }
-.reveal.is-in{
-  opacity:1; transform:none;
-  transition:opacity .5s steps(8), transform .5s steps(8);
-}
+/* ---------- 17. nothing hidden by default ----------
+   Portfolio content must never depend on JavaScript to become visible.
+   `.reveal` is kept only so an older cached copy of the markup still shows. */
+.reveal{ opacity:1; transform:none; }
 
 /* ---------- 18. responsive ---------- */
 @media (max-width:960px){
@@ -581,3 +608,28 @@ button{ font:inherit; }
   .scanlines{ display:none; }
   .quest__text{ color:#fff; }
 }
+
+/* ---------- 20. without JavaScript, canvases cannot be painted --------
+   Every card keeps its layout and gets a decorative glyph where the
+   pixel sprite would be. Nothing is left as an empty box. */
+html:not(.js) .portrait__sprite,
+html:not(.js) .quest__icon canvas,
+html:not(.js) .inv__item canvas,
+html:not(.js) .save__sprite canvas{ display:none; }
+
+html:not(.js) .portrait__frame{
+  display:grid; place-items:center; min-height:280px;
+}
+html:not(.js) .portrait__frame::after{
+  content:"◈"; font-family:var(--font-pixel); font-size:56px; color:var(--petal);
+}
+html:not(.js) .quest__icon::after{
+  content:"◈"; font-family:var(--font-pixel); font-size:22px; color:var(--gold);
+}
+html:not(.js) .inv__item::before{
+  content:"◈"; font-family:var(--font-pixel); font-size:24px; color:var(--gold);
+}
+html:not(.js) .save__sprite::after{
+  content:"◈"; font-family:var(--font-pixel); font-size:40px; color:var(--sky);
+}
+

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pingpong74.github.io/portfolio/sitemap.xml

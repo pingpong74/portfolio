@@ -1,0 +1,149 @@
+{
+  "meta": {
+    "name": "Arpan Bajpai",
+    "role": "Developer / Engineer",
+    "siteUrl": "https://pingpong74.github.io/portfolio/",
+    "ogImage": "assets/og.png",
+    "hero": "Welcome, traveller! I build fast and friendly things such as games, tools and interfaces with a little bit of magic in them. Have a look around my quest log!",
+    "heroClass": "CLASS — DEVELOPER / ENGINEER",
+    "description": "Rust × Vulkan systems programmer: a GPU task graph, a 1M-particle N-body simulation, a game engine and a voxel game.",
+    "github": "https://github.com/pingpong74"
+  },
+
+  "stats": [
+    { "label": "Performance", "value": 90, "icon": "book" },
+    { "label": "Frontend", "value": 65, "icon": "book" },
+    { "label": "Backend", "value": 70, "icon": "chest" },
+    { "label": "Tooling", "value": 82, "icon": "sword" },
+    { "label": "Design eye", "value": 70, "icon": "flower" },
+    { "label": "Side-quests", "value": 100, "icon": "controller" }
+  ],
+
+  "projects": [
+    {
+      "title": "Server monitor",
+      "status": "wip",
+      "icon": "scroll",
+      "summary": [
+        "Collects logs and usage statistics from remote servers",
+        "Sends reports straight to you",
+        "Small experiment in remote observability"
+      ],
+      "writeup": "A server monitor which can gather logs and usage statistics and send them over to you.",
+      "tags": ["Experiment"],
+      "links": [
+        { "label": "◈ Code", "url": "https://github.com/pingpong74/server_monitor" }
+      ]
+    },
+    {
+      "title": "Salespush",
+      "status": "wip",
+      "icon": "film",
+      "summary": [
+        "A Salesforce-style app written in Rust",
+        "Built to see how hard the stack can be pushed",
+        "Axum HTTP layer"
+      ],
+      "writeup": "A rust based sales force clone to see how much we can push Performance.",
+      "tags": ["Axum", "Experiment"],
+      "links": []
+    },
+    {
+      "title": "sgpu",
+      "status": "cleared",
+      "icon": "potion",
+      "summary": [
+        "Rust + Vulkan task graph for GPU work",
+        "Derives execution dependencies automatically from resource usage",
+        "Automatic synchronisation, memory aliasing and multi-queue scheduling",
+        "Per-node profiling with GPU timestamp queries"
+      ],
+      "writeup": "A Rust-based Vulkan task graph framework that automatically derives GPU execution dependencies from resource usage. Implements automatic synchronization, memory aliasing, multi-queue scheduling and per-node GPU profiling using timestamp queries.",
+      "tags": ["Rust", "Vulkan", "GPU Computing", "Concurrency"],
+      "links": [
+        { "label": "◈ Code", "url": "https://github.com/pingpong74/sgpu" }
+      ]
+    },
+    {
+      "title": "GPU N-Body Simulation",
+      "status": "cleared",
+      "icon": "gem",
+      "summary": [
+        "1M+ particles simulated on the GPU at ~30 FPS",
+        "Rust, Vulkan and rust-gpu compute",
+        "On-GPU LBVH built with Karras' algorithm and radix sorting",
+        "Stackless BVH traversal for the force pass"
+      ],
+      "writeup": "A GPU-accelerated N-body physics simulation built with Rust, Vulkan and rust-gpu, simulating over a million particles at approximately 30 FPS. Implements GPU-side LBVH construction using Karras' algorithm, radix sorting and stackless BVH traversal for force calculations.",
+      "tags": ["Rust", "Vulkan", "Physics Simulation"],
+      "links": [
+        { "label": "◈ Code", "url": "https://github.com/pingpong74/N-body" }
+      ]
+    },
+    {
+      "title": "Boreal Engine",
+      "status": "wip",
+      "icon": "chest",
+      "summary": [
+        "Experimental game engine written in Rust",
+        "ECS architecture with a custom rendering system",
+        "A playground for real-time rendering and low-level graphics"
+      ],
+      "writeup": "An experimental game engine written in Rust, built around an ECS architecture and a custom rendering system. A playground for exploring engine architecture, real-time rendering, entity management and low-level graphics programming.",
+      "tags": ["Rust", "Vulkan", "ECS", "Game Engine"],
+      "links": [
+        { "label": "◈ Code", "url": "https://github.com/pingpong74/boreal-engine" }
+      ]
+    },
+    {
+      "title": "Minceraft",
+      "status": "side",
+      "icon": "controller",
+      "summary": [
+        "Minecraft-inspired voxel game in Rust and Vulkan",
+        "Procedural worlds and chunked voxel rendering",
+        "Explores block-world data structures and draw performance"
+      ],
+      "writeup": "A Minecraft-inspired voxel game implemented in Rust using Vulkan. An exploration of voxel rendering, procedural worlds and the graphics and data structures needed to render block-based environments.",
+      "tags": ["Rust", "Vulkan", "Voxel Rendering", "Game Development"],
+      "links": [
+        { "label": "◈ Code", "url": "https://github.com/pingpong74/minceraft" }
+      ]
+    }
+  ],
+
+  "videos": [
+    {
+      "title": "Minceraft",
+      "desc": "Minceraft demo",
+      "kind": "file",
+      "src": "assets/minceraft.mp4",
+      "poster": "assets/minceraft-poster.jpg",
+      "duration": "0:23"
+    },
+    {
+      "title": "N-body",
+      "desc": "N-body demo",
+      "kind": "file",
+      "src": "assets/n-body.mp4",
+      "poster": "assets/n-body-poster.jpg",
+      "duration": "0:23"
+    }
+  ],
+
+  "skills": [
+    { "name": "Rust", "icon": "book", "cat": "code", "note": "Daily driver since forever." },
+    { "name": "C++", "icon": "book", "cat": "code", "note": "The starter class I chose." },
+    { "name": "Python", "icon": "potion", "cat": "code", "note": "Scripts, data wrangling and automation potions." },
+    { "name": "Performance", "icon": "sword", "cat": "craft", "note": "Trimming bundle size like it owes me money." },
+    { "name": "Git", "icon": "scroll", "cat": "gear", "note": "Small commits, tidy history, no force-push panic." },
+    { "name": "Docker", "icon": "chest", "cat": "gear", "note": "Ships the same everywhere." },
+    { "name": "Linux", "icon": "controller", "cat": "gear", "note": "Terminal home turf." }
+  ],
+
+  "links": [
+    { "label": "✉ Email", "url": "mailto:arpanbajpai8@gmail.com", "icon": "envelope" },
+    { "label": "◈ GitHub", "url": "https://github.com/pingpong74", "icon": "chest" },
+    { "label": "▤ Résumé", "url": "assets/resume.pdf", "icon": "scroll", "external": true }
+  ]
+}

@@ -1,11 +1,10 @@
 /* =========================================================
    main.js — behaviour: title screen, nav, sound, typewriter,
-   content rendering, petals, reveals.
+   sprites, videos, petals. Content is static HTML, never built here.
    ========================================================= */
 (function () {
   'use strict';
 
-  var SITE = window.SITE || {};
   var reduced = window.matchMedia &&
                 window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -185,66 +184,19 @@
   }
 
   /* =======================================================
-     6. renderers
+     6. enhancement — the markup is already in index.html;
+        this only mounts sprites and wires interactions.
      ======================================================= */
-  function statusBadge(status) {
-    var map = {
-      cleared: ['CLEARED', ''],
-      wip: ['IN PROGRESS', ' quest__status--wip'],
-      side: ['SIDE QUEST', ' quest__status--side'],
-      epic: ['EPIC STORY', ' quest__status--epic']
-    };
-    var s = map[status] || map.cleared;
-    return '<span class="quest__status' + s[1] + '">' + s[0] + '</span>';
-  }
   function esc(str) {
     return String(str).replace(/[&<>"]/g, function (m) {
       return '&#' + m.charCodeAt(0) + ';';
     });
   }
 
-  function renderStats() {
-    var host = $('#stats');
-    if (!host || !SITE.stats) { return; }
-    host.innerHTML = SITE.stats.map(function (s) {
-      var v = Math.max(0, Math.min(100, Number(s.value) || 0));
-      return '<li class="stat" style="--v:' + v + '%">' +
-        '<span class="stat__label">' + esc(s.label).toUpperCase() + '</span>' +
-        '<span class="stat__bar"><i></i></span>' +
-        '<span class="stat__val">' + v + '</span>' +
-        '</li>';
-    }).join('');
-  }
-
-  function renderQuests() {
-    var host = $('#questsGrid');
-    if (!host) { return; }
-    var list = SITE.projects || [];
-    if (!list.length) {
-      host.innerHTML = '<div class="quest quest--empty">No quests logged yet.<br>Check back soon!</div>';
-      return;
-    }
-    host.innerHTML = list.map(function (p) {
-      var tags = (p.tags || []).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
-      var links = (p.links || []).map(function (l) {
-        return '<a class="px-btn px-btn--sm" href="' + esc(l.url) + '"' +
-          (/^https?:/i.test(l.url) ? ' target="_blank" rel="noopener"' : '') + '>' + esc(l.label) + '</a>';
-      }).join('');
-      return '<article class="quest reveal">' +
-        '<div class="quest__top">' +
-          '<div class="quest__icon"><canvas data-sprite="' + esc(p.icon || 'scroll') + '"></canvas></div>' +
-          '<div class="quest__titles">' +
-            '<h3 class="quest__title">' + esc(p.title) + '</h3>' +
-            statusBadge(p.status) +
-          '</div>' +
-        '</div>' +
-        '<p class="quest__text">' + esc(p.writeup) + '</p>' +
-        (tags ? '<ul class="quest__tags">' + tags + '</ul>' : '') +
-        (links ? '<div class="quest__links">' + links + '</div>' : '') +
-      '</article>';
-    }).join('');
-    $$('canvas[data-sprite]', host).forEach(function (c) {
-      if (window.PX) { window.PX.mount(c, c.getAttribute('data-sprite')); }
+  function mountSprites(root) {
+    if (!window.PX) { return; }
+    $$('canvas[data-sprite]', root || document).forEach(function (c) {
+      PX.mount(c, c.getAttribute('data-sprite'));
     });
   }
 
@@ -260,59 +212,29 @@
     return null;
   }
 
-  function renderVideos() {
-    var host = $('#cutscenesGrid');
-    if (!host) { return; }
-    var list = SITE.videos || [];
-    if (!list.length) {
-      host.innerHTML = '<div class="cutscene"><div class="tv">' +
-        '<div class="tv__screen" style="cursor:default"><span class="tv__hint">NO TAPES IN THE LIBRARY</span></div>' +
-        '</div></div>';
-      return;
-    }
-    host.innerHTML = list.map(function (v, idx) {
-      var has = !!v.src;
-      return '<article class="cutscene reveal">' +
-        '<div class="tv">' +
-          (has ? '<span class="tv__rec">REC</span>' : '') +
-          '<div class="tv__media" data-media="' + idx + '"></div>' +
-          '<button class="tv__screen" type="button" data-play="' + idx + '"' +
-            (has ? '' : ' disabled aria-disabled="true"') + '>' +
-            '<span class="tv__play' + (has ? '' : ' tv__play--empty') + '">' +
-              (has ? '▶' : '<canvas data-sprite="film"></canvas>') + '</span>' +
-            '<span class="tv__hint">' + (has ? 'PRESS PLAY · ' + esc(v.duration || '') : 'INSERT TAPE') + '</span>' +
-          '</button>' +
-          '<div class="tv__scan"></div>' +
-        '</div>' +
-        '<div class="cutscene__meta">' +
-          '<h3 class="cutscene__title">' + esc(v.title) + '</h3>' +
-          '<p class="cutscene__desc">' + esc(v.desc) + '</p>' +
-        '</div>' +
-      '</article>';
-    }).join('');
-
-    $$('canvas[data-sprite]', host).forEach(function (c) {
-      if (window.PX) { window.PX.mount(c, c.getAttribute('data-sprite')); }
-    });
-
-    $$('[data-play]', host).forEach(function (btn) {
+  /* Click-to-load players. Every player's source is written into the HTML,
+     so video files and embeds are never fetched until someone presses play. */
+  function attachPlayers(root) {
+    $$('[data-play][data-src]', root).forEach(function (btn) {
       btn.addEventListener('click', function () {
-        var v = list[Number(btn.getAttribute('data-play'))];
-        if (!v || !v.src) { return; }
-        var slot = $('[data-media="' + btn.getAttribute('data-play') + '"]', host);
-        if (!slot) { return; }
-        if (v.kind === 'youtube' || v.kind === 'vimeo') {
-          var id = videoId(v.src, v.kind);
+        var src = btn.getAttribute('data-src');
+        var kind = btn.getAttribute('data-kind') || 'file';
+        var title = btn.getAttribute('data-title') || 'Video';
+        var slot = $('.tv__media', btn.parentNode);
+        if (!src || !slot) { return; }
+        if (kind === 'youtube' || kind === 'vimeo') {
+          var id = videoId(src, kind);
           if (!id) { return; }
-          var src = v.kind === 'youtube'
+          var embed = kind === 'youtube'
             ? 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0'
             : 'https://player.vimeo.com/video/' + id + '?autoplay=1';
-          slot.innerHTML = '<iframe src="' + src + '" title="' + esc(v.title) +
+          slot.innerHTML = '<iframe src="' + embed + '" title="' + esc(title) +
             '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
         } else {
-          slot.innerHTML = '<video controls autoplay playsinline' +
-            (v.poster ? ' poster="' + esc(v.poster) + '"' : '') +
-            ' src="' + esc(v.src) + '"></video>';
+          var poster = btn.getAttribute('data-poster');
+          slot.innerHTML = '<video controls autoplay playsinline preload="none"' +
+            (poster ? ' poster="' + esc(poster) + '"' : '') +
+            ' src="' + esc(src) + '"></video>';
         }
         slot.style.position = 'absolute';
         slot.style.inset = '0';
@@ -322,21 +244,11 @@
     });
   }
 
-  function renderInventory() {
-    var host = $('#invGrid');
-    if (!host || !SITE.skills) { return; }
-    host.innerHTML = SITE.skills.map(function (s) {
-      return '<li class="inv__item reveal" tabindex="0" data-cat="' + esc(s.cat) + '">' +
-        '<canvas data-sprite="' + esc(s.icon || 'gem') + '"></canvas>' +
-        '<span class="inv__name">' + esc(s.name).toUpperCase() + '</span>' +
-        '<span class="tip"><b>' + esc(s.name) + '</b>' + esc(s.note) + '</span>' +
-      '</li>';
-    }).join('');
-    $$('canvas[data-sprite]', host).forEach(function (c) {
-      if (window.PX) { window.PX.mount(c, c.getAttribute('data-sprite')); }
-    });
+  function attachInventory(root) {
+    var host = $('#invGrid', root);
+    if (!host) { return; }
 
-    /* tap support for touch devices */
+    /* tap / keyboard support for the item tooltips */
     $$('.inv__item', host).forEach(function (item) {
       item.addEventListener('click', function () {
         var open = item.classList.contains('is-open');
@@ -344,7 +256,10 @@
         if (!open) { item.classList.add('is-open'); }
       });
       item.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); item.classList.toggle('is-open'); }
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          item.classList.toggle('is-open');
+        }
       });
     });
 
@@ -362,39 +277,6 @@
         SFX.click();
       });
     });
-  }
-
-  function renderLinks() {
-    var host = $('#linkList');
-    if (!host || !SITE.links) { return; }
-    host.innerHTML = SITE.links.map(function (l) {
-      var ext = /^https?:/i.test(l.url);
-      return '<li><a class="px-btn" href="' + esc(l.url) + '"' +
-        (ext || l.external ? ' target="_blank" rel="noopener"' : '') + '>' +
-        esc(l.label) + '</a></li>';
-    }).join('');
-    host.className = 'links';
-  }
-
-  /* =======================================================
-     7. reveals
-     ======================================================= */
-  function reveals() {
-    $$('.section__head').forEach(function (h) { h.classList.add('reveal'); });
-    var targets = $$('.reveal, .stat');
-    if (!('IntersectionObserver' in window) || reduced) {
-      targets.forEach(function (t) { t.classList.add('is-in'); });
-      return;
-    }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) {
-          en.target.classList.add('is-in');
-          io.unobserve(en.target);
-        }
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
-    targets.forEach(function (t) { io.observe(t); });
   }
 
   /* =======================================================
@@ -550,22 +432,19 @@
       PX.mount($('#crystal'), 'crystal');
     }
 
-    renderStats();
-    renderQuests();
-    renderVideos();
-    renderInventory();
-    renderLinks();
+    mountSprites(document);
+    attachPlayers(document);
+    attachInventory(document);
 
     if (window.Scene) { Scene.init($('#scene')); }
 
     boot();
     nav();
     blips();
-    reveals();
     petals();
     typewriter($('#heroText'));
 
-    var hint = $('.footer__hint');
+    var hint = $('#toTop');
     if (hint) {
       hint.style.cursor = 'pointer';
       hint.setAttribute('title', 'Back to the title screen');

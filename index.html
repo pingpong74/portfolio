@@ -3,12 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Arpan Bajpai's Developer Portfolio</title>
-<meta name="description" content="Arpan Bajpai — Developer / Engineer. A portfolio of quests completed, tools collected and cutscenes recorded.">
+<!-- progressive enhancement: without JS every panel is plain, visible content -->
+<script>document.documentElement.classList.add('js');</script>
+
+<!-- Content must render even if a cached or older stylesheet is served. -->
+<style>
+  .quest, .cutscene, .inv__item, .reveal { opacity: 1 !important; transform: none !important; }
+</style>
+
+<title>Arpan Bajpai — Developer / Engineer · Portfolio</title>
+<meta name="description" content="Arpan Bajpai — developer and engineer working in Rust and Vulkan: a GPU task graph, a 1M-particle N-body simulation, a game engine and a voxel game. Projects, demos and source code.">
 <meta name="theme-color" content="#150f2e">
-<meta property="og:title" content="Arpan Bajpai's Developer Portfolio">
-<meta property="og:description" content="A portfolio of quests completed, tools collected and cutscenes recorded.">
+<meta name="author" content="Arpan Bajpai">
+<link rel="canonical" href="https://pingpong74.github.io/portfolio/">
+
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Arpan Bajpai — Portfolio">
+<meta property="og:title" content="Arpan Bajpai — Developer / Engineer">
+<meta property="og:description" content="Rust × Vulkan systems: a GPU task graph, a 1M-particle N-body simulation, a game engine and a voxel game.">
+<meta property="og:url" content="https://pingpong74.github.io/portfolio/">
+<meta property="og:image" content="https://pingpong74.github.io/portfolio/assets/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pixel-art dusk landscape: mountains, a castle, a flower meadow and the portfolio title.">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Arpan Bajpai — Developer / Engineer">
+<meta name="twitter:description" content="Rust × Vulkan systems: a GPU task graph, a 1M-particle N-body simulation, a game engine and a voxel game.">
+<meta name="twitter:image" content="https://pingpong74.github.io/portfolio/assets/og.png">
 
 <link rel="icon" href="assets/flower.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,7 +39,101 @@
 <!-- fonts load without blocking first paint; the scene re-measures once they arrive -->
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400..700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400..700&display=swap"></noscript>
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=20261209b">
+
+<!-- build:jsonld:start -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "name": "Arpan Bajpai",
+      "jobTitle": "Developer / Engineer",
+      "url": "https://pingpong74.github.io/portfolio/",
+      "sameAs": [
+        "https://github.com/pingpong74"
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "name": "Projects",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "name": "Server monitor",
+            "description": "A server monitor which can gather logs and usage statistics and send them over to you.",
+            "keywords": "Experiment",
+            "codeRepository": "https://github.com/pingpong74/server_monitor"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "name": "Salespush",
+            "description": "A rust based sales force clone to see how much we can push Performance.",
+            "keywords": "Axum, Experiment"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "name": "sgpu",
+            "description": "A Rust-based Vulkan task graph framework that automatically derives GPU execution dependencies from resource usage. Implements automatic synchronization, memory aliasing, multi-queue scheduling and per-node GPU profiling using timestamp queries.",
+            "keywords": "Rust, Vulkan, GPU Computing, Concurrency",
+            "programmingLanguage": "Rust",
+            "codeRepository": "https://github.com/pingpong74/sgpu"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "name": "GPU N-Body Simulation",
+            "description": "A GPU-accelerated N-body physics simulation built with Rust, Vulkan and rust-gpu, simulating over a million particles at approximately 30 FPS. Implements GPU-side LBVH construction using Karras' algorithm, radix sorting and stackless BVH traversal for force calculations.",
+            "keywords": "Rust, Vulkan, Physics Simulation",
+            "programmingLanguage": "Rust",
+            "codeRepository": "https://github.com/pingpong74/N-body"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "name": "Boreal Engine",
+            "description": "An experimental game engine written in Rust, built around an ECS architecture and a custom rendering system. A playground for exploring engine architecture, real-time rendering, entity management and low-level graphics programming.",
+            "keywords": "Rust, Vulkan, ECS, Game Engine",
+            "programmingLanguage": "Rust",
+            "codeRepository": "https://github.com/pingpong74/boreal-engine"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "name": "Minceraft",
+            "description": "A Minecraft-inspired voxel game implemented in Rust using Vulkan. An exploration of voxel rendering, procedural worlds and the graphics and data structures needed to render block-based environments.",
+            "keywords": "Rust, Vulkan, Voxel Rendering, Game Development",
+            "programmingLanguage": "Rust",
+            "codeRepository": "https://github.com/pingpong74/minceraft"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+      <!-- build:jsonld:end -->
 </head>
 
 <body>
@@ -50,10 +167,10 @@
     <a class="nav__link" href="#quests">Quests</a>
     <a class="nav__link" href="#cutscenes">Cutscenes</a>
     <a class="nav__link" href="#inventory">Inventory</a>
-    <a class="nav__link" href="#contact">Save Point</a>
+    <a class="nav__link" href="#contact">Save Point</a>
   </nav>
 
-  <button class="px-btn px-btn--icon nav__sound" id="soundToggle" aria-pressed="false" title="Toggle sound effects">♪ SFX</button>
+  <button class="px-btn px-btn--icon nav__sound" id="soundToggle" aria-pressed="false" title="Toggle sound effects">♪ SFX</button>
 </header>
 
 <main>
@@ -69,13 +186,14 @@
 
     <div class="dialogue dialogue--hero">
       <p class="dialogue__text" id="heroText"
-         data-text="Welcome, traveller! I build fast and friendly things such as games, tools and interfaces with a little bit of magic in them. Have a look around my quest log!"></p>
+         data-text="Welcome, traveller! I build fast and friendly things such as games, tools and interfaces with a little bit of magic in them. Have a look around my quest log!">Welcome, traveller! I build fast and friendly things such as games, tools and interfaces with a little bit of magic in them. Have a look around my quest log!</p>
       <span class="dialogue__next" aria-hidden="true">▼</span>
     </div>
 
     <div class="hero__cta">
       <a class="px-btn px-btn--primary" href="#quests">▶ View Quest Log</a>
       <a class="px-btn" href="#contact">◈ Save Point</a>
+      <a class="px-btn" href="https://github.com/pingpong74" target="_blank" rel="noopener">◈ All Repositories</a>
     </div>
   </div>
 
@@ -117,7 +235,16 @@
         </div>
 
         <h3 class="sub__head">◈ Attributes</h3>
-        <ul class="stats" id="stats"></ul>
+        <ul class="stats" id="stats">
+<!-- build:stats:start -->
+      <li class="stat" style="--v:90%"><span class="stat__label">PERFORMANCE</span><span class="stat__bar"><i></i></span><span class="stat__val">90</span></li>
+      <li class="stat" style="--v:65%"><span class="stat__label">FRONTEND</span><span class="stat__bar"><i></i></span><span class="stat__val">65</span></li>
+      <li class="stat" style="--v:70%"><span class="stat__label">BACKEND</span><span class="stat__bar"><i></i></span><span class="stat__val">70</span></li>
+      <li class="stat" style="--v:82%"><span class="stat__label">TOOLING</span><span class="stat__bar"><i></i></span><span class="stat__val">82</span></li>
+      <li class="stat" style="--v:70%"><span class="stat__label">DESIGN EYE</span><span class="stat__bar"><i></i></span><span class="stat__val">70</span></li>
+      <li class="stat" style="--v:100%"><span class="stat__label">SIDE-QUESTS</span><span class="stat__bar"><i></i></span><span class="stat__val">100</span></li>
+      <!-- build:stats:end -->
+        </ul>
       </div>
     </div>
   </div>
@@ -133,7 +260,113 @@
       <span class="rule" aria-hidden="true"></span>
     </header>
 
-    <div class="quests" id="questsGrid"></div>
+    <div class="quests" id="questsGrid">
+<!-- build:quests:start -->
+      <article class="quest" data-status="wip">
+        <div class="quest__top">
+          <div class="quest__icon"><canvas data-sprite="scroll" width="12" height="12" role="img" aria-label="scroll icon"></canvas></div>
+          <div class="quest__titles">
+            <h3 class="quest__title">Server monitor</h3>
+            <span class="quest__status quest__status--wip">IN PROGRESS</span>
+          </div>
+        </div>
+        <ul class="quest__summary">
+          <li>Collects logs and usage statistics from remote servers</li>
+          <li>Sends reports straight to you</li>
+          <li>Small experiment in remote observability</li>
+        </ul>
+        <p class="quest__text">A server monitor which can gather logs and usage statistics and send them over to you.</p>
+        <ul class="quest__tags"><li>Experiment</li></ul>
+        <div class="quest__links"><a class="px-btn px-btn--sm px-btn--repo" href="https://github.com/pingpong74/server_monitor" target="_blank" rel="noopener" title="https://github.com/pingpong74/server_monitor">◈ pingpong74/server_monitor</a></div>
+      </article>
+      <article class="quest" data-status="wip">
+        <div class="quest__top">
+          <div class="quest__icon"><canvas data-sprite="film" width="12" height="12" role="img" aria-label="film icon"></canvas></div>
+          <div class="quest__titles">
+            <h3 class="quest__title">Salespush</h3>
+            <span class="quest__status quest__status--wip">IN PROGRESS</span>
+          </div>
+        </div>
+        <ul class="quest__summary">
+          <li>A Salesforce-style app written in Rust</li>
+          <li>Built to see how hard the stack can be pushed</li>
+          <li>Axum HTTP layer</li>
+        </ul>
+        <p class="quest__text">A rust based sales force clone to see how much we can push Performance.</p>
+        <ul class="quest__tags"><li>Axum</li><li>Experiment</li></ul>
+      </article>
+      <article class="quest" data-status="cleared">
+        <div class="quest__top">
+          <div class="quest__icon"><canvas data-sprite="potion" width="12" height="12" role="img" aria-label="potion icon"></canvas></div>
+          <div class="quest__titles">
+            <h3 class="quest__title">sgpu</h3>
+            <span class="quest__status">CLEARED</span>
+          </div>
+        </div>
+        <ul class="quest__summary">
+          <li>Rust + Vulkan task graph for GPU work</li>
+          <li>Derives execution dependencies automatically from resource usage</li>
+          <li>Automatic synchronisation, memory aliasing and multi-queue scheduling</li>
+          <li>Per-node profiling with GPU timestamp queries</li>
+        </ul>
+        <p class="quest__text">A Rust-based Vulkan task graph framework that automatically derives GPU execution dependencies from resource usage. Implements automatic synchronization, memory aliasing, multi-queue scheduling and per-node GPU profiling using timestamp queries.</p>
+        <ul class="quest__tags"><li>Rust</li><li>Vulkan</li><li>GPU Computing</li><li>Concurrency</li></ul>
+        <div class="quest__links"><a class="px-btn px-btn--sm px-btn--repo" href="https://github.com/pingpong74/sgpu" target="_blank" rel="noopener" title="https://github.com/pingpong74/sgpu">◈ pingpong74/sgpu</a></div>
+      </article>
+      <article class="quest" data-status="cleared">
+        <div class="quest__top">
+          <div class="quest__icon"><canvas data-sprite="gem" width="12" height="12" role="img" aria-label="gem icon"></canvas></div>
+          <div class="quest__titles">
+            <h3 class="quest__title">GPU N-Body Simulation</h3>
+            <span class="quest__status">CLEARED</span>
+          </div>
+        </div>
+        <ul class="quest__summary">
+          <li>1M+ particles simulated on the GPU at ~30 FPS</li>
+          <li>Rust, Vulkan and rust-gpu compute</li>
+          <li>On-GPU LBVH built with Karras&#x27; algorithm and radix sorting</li>
+          <li>Stackless BVH traversal for the force pass</li>
+        </ul>
+        <p class="quest__text">A GPU-accelerated N-body physics simulation built with Rust, Vulkan and rust-gpu, simulating over a million particles at approximately 30 FPS. Implements GPU-side LBVH construction using Karras&#x27; algorithm, radix sorting and stackless BVH traversal for force calculations.</p>
+        <ul class="quest__tags"><li>Rust</li><li>Vulkan</li><li>Physics Simulation</li></ul>
+        <div class="quest__links"><a class="px-btn px-btn--sm px-btn--repo" href="https://github.com/pingpong74/N-body" target="_blank" rel="noopener" title="https://github.com/pingpong74/N-body">◈ pingpong74/N-body</a></div>
+      </article>
+      <article class="quest" data-status="wip">
+        <div class="quest__top">
+          <div class="quest__icon"><canvas data-sprite="chest" width="12" height="12" role="img" aria-label="chest icon"></canvas></div>
+          <div class="quest__titles">
+            <h3 class="quest__title">Boreal Engine</h3>
+            <span class="quest__status quest__status--wip">IN PROGRESS</span>
+          </div>
+        </div>
+        <ul class="quest__summary">
+          <li>Experimental game engine written in Rust</li>
+          <li>ECS architecture with a custom rendering system</li>
+          <li>A playground for real-time rendering and low-level graphics</li>
+        </ul>
+        <p class="quest__text">An experimental game engine written in Rust, built around an ECS architecture and a custom rendering system. A playground for exploring engine architecture, real-time rendering, entity management and low-level graphics programming.</p>
+        <ul class="quest__tags"><li>Rust</li><li>Vulkan</li><li>ECS</li><li>Game Engine</li></ul>
+        <div class="quest__links"><a class="px-btn px-btn--sm px-btn--repo" href="https://github.com/pingpong74/boreal-engine" target="_blank" rel="noopener" title="https://github.com/pingpong74/boreal-engine">◈ pingpong74/boreal-engine</a></div>
+      </article>
+      <article class="quest" data-status="side">
+        <div class="quest__top">
+          <div class="quest__icon"><canvas data-sprite="controller" width="12" height="12" role="img" aria-label="controller icon"></canvas></div>
+          <div class="quest__titles">
+            <h3 class="quest__title">Minceraft</h3>
+            <span class="quest__status quest__status--side">SIDE QUEST</span>
+          </div>
+        </div>
+        <ul class="quest__summary">
+          <li>Minecraft-inspired voxel game in Rust and Vulkan</li>
+          <li>Procedural worlds and chunked voxel rendering</li>
+          <li>Explores block-world data structures and draw performance</li>
+        </ul>
+        <p class="quest__text">A Minecraft-inspired voxel game implemented in Rust using Vulkan. An exploration of voxel rendering, procedural worlds and the graphics and data structures needed to render block-based environments.</p>
+        <ul class="quest__tags"><li>Rust</li><li>Vulkan</li><li>Voxel Rendering</li><li>Game Development</li></ul>
+        <div class="quest__links"><a class="px-btn px-btn--sm px-btn--repo" href="https://github.com/pingpong74/minceraft" target="_blank" rel="noopener" title="https://github.com/pingpong74/minceraft">◈ pingpong74/minceraft</a></div>
+      </article>
+      <!-- build:quests:end -->
+    </div>
   </div>
 </section>
 
@@ -147,7 +380,38 @@
       <span class="rule" aria-hidden="true"></span>
     </header>
 
-    <div class="cutscenes" id="cutscenesGrid"></div>
+    <div class="cutscenes" id="cutscenesGrid">
+<!-- build:cutscenes:start -->
+      <article class="cutscene">
+        <div class="tv tv--poster">
+        <span class="tv__rec">REC</span>
+        <img class="tv__poster" src="assets/minceraft-poster.jpg" alt="" loading="lazy" width="640" height="360">
+        <div class="tv__media"></div>
+        <button class="tv__screen" type="button" data-play data-kind="file" data-src="assets/minceraft.mp4" data-title="Minceraft" data-poster="assets/minceraft-poster.jpg" aria-label="Play Minceraft"><span class="tv__play">▶</span><span class="tv__hint">PRESS PLAY · 0:23</span></button>
+        <div class="tv__scan"></div>
+        </div>
+        <div class="cutscene__meta">
+          <h3 class="cutscene__title">Minceraft</h3>
+          <p class="cutscene__desc">Minceraft demo</p>
+          <p class="cutscene__file"><a href="assets/minceraft.mp4">▤ minceraft.mp4 · 31 MB</a></p>
+        </div>
+      </article>
+      <article class="cutscene">
+        <div class="tv tv--poster">
+        <span class="tv__rec">REC</span>
+        <img class="tv__poster" src="assets/n-body-poster.jpg" alt="" loading="lazy" width="640" height="360">
+        <div class="tv__media"></div>
+        <button class="tv__screen" type="button" data-play data-kind="file" data-src="assets/n-body.mp4" data-title="N-body" data-poster="assets/n-body-poster.jpg" aria-label="Play N-body"><span class="tv__play">▶</span><span class="tv__hint">PRESS PLAY · 0:23</span></button>
+        <div class="tv__scan"></div>
+        </div>
+        <div class="cutscene__meta">
+          <h3 class="cutscene__title">N-body</h3>
+          <p class="cutscene__desc">N-body demo</p>
+          <p class="cutscene__file"><a href="assets/n-body.mp4">▤ n-body.mp4 · 39 MB</a></p>
+        </div>
+      </article>
+      <!-- build:cutscenes:end -->
+    </div>
   </div>
 </section>
 
@@ -168,7 +432,17 @@
         <button class="bag__tab" role="tab" aria-selected="false" data-cat="craft">Craft</button>
         <button class="bag__tab" role="tab" aria-selected="false" data-cat="gear">Gear</button>
       </div>
-      <ul class="inv" id="invGrid"></ul>
+      <ul class="inv" id="invGrid">
+<!-- build:inventory:start -->
+      <li class="inv__item" tabindex="0" data-cat="code"><canvas data-sprite="book" width="12" height="12" role="img" aria-label="book icon"></canvas><span class="inv__name">RUST</span><span class="tip"><b>RUST</b>Daily driver since forever.</span></li>
+      <li class="inv__item" tabindex="0" data-cat="code"><canvas data-sprite="book" width="12" height="12" role="img" aria-label="book icon"></canvas><span class="inv__name">C++</span><span class="tip"><b>C++</b>The starter class I chose.</span></li>
+      <li class="inv__item" tabindex="0" data-cat="code"><canvas data-sprite="potion" width="12" height="12" role="img" aria-label="potion icon"></canvas><span class="inv__name">PYTHON</span><span class="tip"><b>PYTHON</b>Scripts, data wrangling and automation potions.</span></li>
+      <li class="inv__item" tabindex="0" data-cat="craft"><canvas data-sprite="sword" width="12" height="12" role="img" aria-label="sword icon"></canvas><span class="inv__name">PERFORMANCE</span><span class="tip"><b>PERFORMANCE</b>Trimming bundle size like it owes me money.</span></li>
+      <li class="inv__item" tabindex="0" data-cat="gear"><canvas data-sprite="scroll" width="12" height="12" role="img" aria-label="scroll icon"></canvas><span class="inv__name">GIT</span><span class="tip"><b>GIT</b>Small commits, tidy history, no force-push panic.</span></li>
+      <li class="inv__item" tabindex="0" data-cat="gear"><canvas data-sprite="chest" width="12" height="12" role="img" aria-label="chest icon"></canvas><span class="inv__name">DOCKER</span><span class="tip"><b>DOCKER</b>Ships the same everywhere.</span></li>
+      <li class="inv__item" tabindex="0" data-cat="gear"><canvas data-sprite="controller" width="12" height="12" role="img" aria-label="controller icon"></canvas><span class="inv__name">LINUX</span><span class="tip"><b>LINUX</b>Terminal home turf.</span></li>
+      <!-- build:inventory:end -->
+      </ul>
     </div>
   </div>
 </section>
@@ -189,7 +463,13 @@
           <p class="dialogue__text">Your progress will be saved. Would you like to leave a
             message? Pick a channel and the carrier pigeon will find me.</p>
         </div>
-        <ul class="links" id="linkList"></ul>
+        <ul class="links" id="linkList">
+<!-- build:links:start -->
+      <li><a class="px-btn" href="mailto:arpanbajpai8@gmail.com">✉ Email</a></li>
+      <li><a class="px-btn" href="https://github.com/pingpong74" target="_blank" rel="noopener">◈ GitHub</a></li>
+      <li><a class="px-btn" href="assets/resume.pdf" target="_blank" rel="noopener">▤ Résumé</a></li>
+      <!-- build:links:end -->
+        </ul>
       </div>
     </div>
   </div>
@@ -200,18 +480,17 @@
 <footer class="footer">
   <div class="wrap footer__inner">
     <p class="footer__made">© <span id="year">2026</span> Arpan Bajpai · made with ♥ and zero anti-aliasing</p>
-    <a class="footer__hint" href="#home">▲ PRESS START to return to title</a>
+    <a class="footer__link" href="https://github.com/pingpong74" target="_blank" rel="noopener">◈ github.com/pingpong74</a>
+    <a class="footer__hint" id="toTop" href="#home">▲ PRESS START to return to title</a>
   </div>
 </footer>
 
 <noscript>
-  <div class="noscript">This portfolio's quest log needs JavaScript to render. Everything else is just text —
-    reach me at <a href="mailto:arpanbajpai8@gmail.com">arpanbajpai8@gmail.com</a>.</div>
+  <div class="noscript">Scripted extras (title screen, petals, sound) are off — all of the content is above.</div>
 </noscript>
 
-<script src="js/pixelart.js"></script>
-<script src="js/scene.js"></script>
-<script src="js/content.js"></script>
-<script src="js/main.js"></script>
+<script src="js/pixelart.js?v=20261209b"></script>
+<script src="js/scene.js?v=20261209b"></script>
+<script src="js/main.js?v=20261209b"></script>
 </body>
 </html>

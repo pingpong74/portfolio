@@ -69,7 +69,7 @@
       "status": "cleared",
       "icon": "gem",
       "summary": [
-        "1M+ particles simulated on the GPU at ~30 FPS on an {RTX 4050}",
+        "1M+ particles simulated on the GPU at ~30 FPS on an RTX 4050",
         "Rust, Vulkan and rust-gpu compute",
         "On-GPU LBVH built with Karras' algorithm and radix sorting",
         "Stackless BVH traversal for the force pass"

@@ -62,10 +62,6 @@ python tools/build.py
 
 `summary` is optional, but it is what makes the card scannable — three or four short lines is ideal.
 
-Wrap a spec or model number in braces to set it in the pixel font, e.g.
-`"1M+ particles at ~30 FPS on an {RTX 4050}"`. The body font draws `5` like an `S`,
-so hardware names need the pixel face to read correctly.
-
 ### Add a video
 
 Put the file in `assets/` and add an entry to `videos`:
